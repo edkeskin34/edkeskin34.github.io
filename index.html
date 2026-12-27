@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emir Keskin</title>
+<meta name="claude:search" content="A personal portfolio website built as an interactive SQL console. Visitors click or type queries such as SELECT * FROM projects to read a CV stored as small database tables, with a plain reading view below. Clean white and black design with a terminal window, switchable between English and Dutch. Resembles a psql terminal or a queryable resume.">
+<meta name="description" content="Emir Keskin, business intelligence and data analyst. My CV as a database you can query.">
+<meta property="og:title" content="Emir Keskin · CV as a database">
+<meta property="og:description" content="Business intelligence and data analyst. Query my CV with SQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ededeb);--mut:light-dark(#5b5b58,#a6a6a2);--plane:light-dark(#d8d8d4,#262624);--line:light-dark(#11111126,#ffffff26);--y:#ffe600;--term:#111110;--tink:#e9e9e5;--tmut:#9a9a95;--err:#ff8f80;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:500}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.btn{min-height:44px;padding:10px 18px;border:1px solid var(--ink);background:transparent;border-radius:999px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.y{background:var(--y);border-color:var(--y);color:#111}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.brand{font-weight:700;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:4px;flex:1}
+nav a{text-decoration:none;color:var(--mut);padding:10px 10px;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;min-height:36px;min-width:44px;border-radius:999px;font-weight:500;color:var(--mut)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:720px){nav{display:none}header .wrap{justify-content:space-between}}
+</style>
+<header>
+<div class="wrap">
+<a class="brand" href="#top">Emir Keskin</a>
+<nav class="scroll" aria-label="Sections">
+<a href="#console" data-k="navConsole">Console</a>
+<a href="#experience" data-k="navExp">Experience</a>
+<a href="#projects" data-k="navProj">Projects</a>
+<a href="#thesis" data-k="navThesis">Thesis</a>
+<a href="#contact" data-k="navContact">Contact</a>
+</nav>
+<div class="lang" role="group" aria-label="Language">
+<button id="lang-en" aria-pressed="true">EN</button>
+<button id="lang-nl" aria-pressed="false">NL</button>
+</div>
+</div>
+</header>
+
+<style>
+.hero{padding:40px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.where{color:var(--mut);margin:0 0 14px}
+.hero h1{font-size:clamp(40px,6vw,64px);letter-spacing:-0.02em}
+.tag{font-size:clamp(18px,2vw,21px);margin:18px 0 10px;max-width:30ch}
+.now{color:var(--mut);margin:0 0 26px;max-width:42ch}
+.now b{color:var(--ink);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut);font-size:15px}
+.links a{text-decoration:none;border-bottom:1px solid var(--line);padding:6px 0}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-top:28px}}
+</style>
+<section class="hero" id="top">
+<div class="wrap">
+<div>
+<p class="where">Utrecht · Amsterdam</p>
+<h1>Emir Keskin</h1>
+<p class="tag" data-k="tagline">Business intelligence and data analyst. I turn messy data into clear reports and better decisions.</p>
+<p class="now" data-k="now">Currently <b>Work Experience Trainee at PwC Netherlands</b>, in the Creating Insights team.</p>
+<div class="cta">
+<button class="btn y" id="go" data-k="ctaRun">Run a query</button>
+<button class="btn" id="qv" data-k="ctaQuick">Quick view</button>
+<a class="btn" href="cv.pdf" data-k="ctaCv">Download CV</a>
+</div>
+<div class="links">
+<a href="mailto:dkeskiner60@gmail.com" class="email">dkeskiner60@gmail.com</a>
+<a href="https://www.linkedin.com/in/emir-d-keskin">LinkedIn</a>
+<a href="https://github.com/edkeskin34">GitHub</a>
+</div>
+</div>
+
+<style>
+.term{color-scheme:dark;scrollbar-color:#3a3a37 transparent;background:var(--term);color:var(--tink);border-radius:14px;font:14px/1.6 var(--mono);display:flex;flex-direction:column;height:min(600px,74vh);min-height:420px;border:1px solid light-dark(transparent,#ffffff1f)}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid #ffffff17;color:var(--tmut);font-size:12.5px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#3a3a37;display:block}
+.bar span{margin-left:8px}
+.tbody{flex:1;overflow-y:auto;padding:14px 16px 6px}
+.ln{white-space:pre-wrap;word-break:break-word}
+.mut{color:var(--tmut)}.er{color:var(--err)}.ok{color:var(--y)}
+.pr{color:#bdbdb7}
+.res{overflow-x:auto;margin:4px 0 2px}
+.res table{border-collapse:collapse;font-size:13px}
+.res th{text-align:left;font-weight:600;color:#fff;padding:2px 14px 2px 0;border-bottom:1px solid #ffffff40;white-space:nowrap}
+.res td{padding:3px 14px 3px 0;vertical-align:top;border-bottom:1px dashed #ffffff12;max-width:46ch}
+.res tbody tr{cursor:pointer}
+.res tbody tr:hover td,.res tbody tr:focus td{background:#ffffff0d}
+.res td:first-child{white-space:nowrap}
+.rec{margin:4px 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 14px;font-size:13px}
+.rec .k{color:var(--tmut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;border-top:1px solid #ffffff17;max-height:96px;overflow-y:auto}
+.tbody::-webkit-scrollbar,.chips::-webkit-scrollbar{width:8px;height:8px}
+.tbody::-webkit-scrollbar-thumb,.chips::-webkit-scrollbar-thumb{background:#3a3a37;border-radius:4px}
+.tbody::-webkit-scrollbar-track,.chips::-webkit-scrollbar-track{background:transparent}
+.chips button{flex:none;background:#1f1f1d;border:1px solid #ffffff1f;border-radius:999px;color:var(--tink);font:12.5px var(--mono);padding:0 12px;min-height:36px;white-space:nowrap}
+.chips button:hover{border-color:var(--y)}
+.inl{display:flex;align-items:center;gap:8px;padding:10px 16px 14px}
+.inl label{color:#bdbdb7;white-space:nowrap}
+.inl input{flex:1;background:transparent;border:0;color:#fff;font:16px var(--mono);caret-color:var(--y);outline:0;min-height:36px;padding:0}
+.term:focus-within{box-shadow:0 0 0 2px var(--y)}
+.hint{color:var(--mut);font-size:14px;margin:10px 2px 0}
+@media(max-width:600px){.term{font-size:13px;height:68vh}}
+</style>
+<div id="console">
+<div class="term" aria-label="SQL console">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>emir@cv : psql</span></div>
+<div class="tbody" id="out" aria-live="polite"></div>
+<div class="chips" id="chips" aria-label="Example queries"></div>
+<div class="inl">
+<label for="q">emir=#</label>
+<input id="q" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="SELECT * FROM projects;">
+</div>
+</div>
+<p class="hint" data-k="hint">Click a query or type your own. WHERE, ORDER BY, LIMIT, \dt and help all work.</p>
+</div>
+</div>
+</section>
+
+<style>
+.read{background:var(--plane);padding:56px 0 64px}
+.read h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.lead{color:var(--mut);margin:0 0 36px;max-width:60ch}
+.sec{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.sec>h3{font-size:22px}
+@media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr);gap:14px}}
+.about p{margin:0;font-size:19px;max-width:62ch}
+.exp{display:grid;gap:22px}
+.exp div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:14px}
+.exp small{color:var(--mut);font-size:14px;padding-top:2px}
+.exp b{font-weight:700;display:block}
+.exp em{font-style:normal;color:var(--mut);display:block;margin-bottom:4px}
+.exp p{margin:0;max-width:66ch}
+@media(max-width:520px){.exp div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--bg);border-radius:14px;padding:20px}
+.card h4{margin:0 0 4px;font-size:18px;font-weight:700}
+.card .tools{font:13px var(--mono);color:var(--mut);margin:0 0 10px}
+.card p{margin:0 0 8px}
+.card .part{color:var(--mut);font-size:15px;margin:0}
+.kv{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 16px;margin:0}
+.kv dt{color:var(--mut)}.kv dd{margin:0}
+@media(max-width:520px){.kv{grid-template-columns:minmax(0,1fr);gap:2px}.kv dd{margin-bottom:10px}}
+.note{font-size:13px;color:var(--mut);margin:12px 0 0}
+.skills{display:grid;gap:16px}
+.skills div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.skills strong{width:100%;font-size:14px;color:var(--mut);font-weight:500}
+.pill{background:var(--bg);border-radius:999px;padding:6px 14px;font-size:15px}
+.pill.l{background:transparent;border:1px dashed var(--mut)}
+.bars{display:grid;gap:12px;max-width:560px}
+.bars .row{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:12px;align-items:center}
+.bars .t{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}
+.bars .f{height:100%;background:var(--ink);border-radius:6px}
+.bars small{grid-column:2;color:var(--mut);font-size:14px;margin-top:-8px}
+.int{display:flex;flex-wrap:wrap;gap:8px}
+.big{font-size:clamp(22px,3vw,30px);font-weight:500;text-decoration:none;border-bottom:2px solid var(--ink);overflow-wrap:anywhere}
+.clinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+</style>
+<section class="read" id="read">
+<div class="wrap">
+<h2 data-k="readTitle">Prefer reading?</h2>
+<p class="lead" data-k="readLead">Same data as the console, in a plain view.</p>
+
+<div class="sec"><h3 data-k="hAbout">About</h3><div class="about" id="v-about"></div></div>
+<div class="sec" id="experience"><h3 data-k="hExp">Experience</h3><div class="exp" id="v-exp"></div></div>
+<div class="sec" id="projects"><h3 data-k="hProj">Projects</h3><div class="cards" id="v-proj"></div></div>
+<div class="sec" id="thesis"><h3 data-k="hThesis">Thesis</h3><div><div class="card"><dl class="kv" id="v-thesis"></dl></div></div></div>
+<div class="sec"><h3 data-k="hEdu">Education</h3><div class="exp" id="v-edu"></div></div>
+<div class="sec"><h3 data-k="hSkills">Skills</h3><div class="skills" id="v-skills"></div></div>
+<div class="sec"><h3 data-k="hLang">Languages</h3><div class="bars" id="v-lang"></div></div>
+<div class="sec"><h3 data-k="hInt">Outside work</h3><div class="int" id="v-int"></div></div>
+<div class="sec" id="contact"><h3 data-k="hContact">Contact</h3><div>
+<a class="big email" href="mailto:dkeskiner60@gmail.com">dkeskiner60@gmail.com</a>
+<div class="clinks">
+<a class="btn" href="https://www.linkedin.com/in/emir-d-keskin">LinkedIn</a>
+<a class="btn" href="https://github.com/edkeskin34">GitHub</a>
+<a class="btn y" href="cv.pdf" data-k="ctaCv">Download CV</a>
+</div></div></div>
+</div>
+</section>
+
+<style>
+footer{padding:28px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+dialog{border:0;border-radius:18px;padding:0;max-width:min(440px,92vw);width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+.qv{padding:26px}
+.qv h3{font-size:30px;margin-bottom:4px}
+.qv p{margin:0 0 18px;color:var(--mut)}
+.qv .kv{margin-bottom:22px}
+.qv .row{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap"><span>© 2026 Dursun Emir Keskin</span><span data-k="foot">Built as a CV you can query.</span></div></footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+<div class="qv">
+<h3 id="dlg-t">Emir Keskin</h3>
+<p data-k="tagShort">Business intelligence and data analyst</p>
+<dl class="kv" id="v-quick"></dl>
+<div class="row">
+<a class="btn y" href="cv.pdf" data-k="ctaCv">Download CV</a>
+<button class="btn" id="dlg-x" data-k="close">Close</button>
+</div>
+</div>
+</dialog>
+
+<script>
+{
+const UI={
+en:{navConsole:'Console',navExp:'Experience',navProj:'Projects',navThesis:'Thesis',navContact:'Contact',
+tagline:'Business intelligence and data analyst. I turn messy data into clear reports and better decisions.',
+now:'Currently <b>Work Experience Trainee at PwC Netherlands</b>, in the Creating Insights team.',
+ctaRun:'Run a query',ctaQuick:'Quick view',ctaCv:'Download CV',
+hint:'Click a query or type your own. WHERE, ORDER BY, LIMIT, \\dt and help all work.',
+readTitle:'Prefer reading?',readLead:'Same data as the console, in a plain view.',
+hAbout:'About',hExp:'Experience',hProj:'Projects',hThesis:'Thesis',hEdu:'Education',hSkills:'Skills',hLang:'Languages',hInt:'Outside work',hContact:'Contact',
+thesisNote:'Sample entry: the thesis title and PDF link still need to be filled in.',
+contactNote:'Sample entry: email, LinkedIn and GitHub addresses are placeholders.',
+foot:'Built as a CV you can query.',tagShort:'Business intelligence and data analyst',close:'Close',
+aboutText:'I studied economics in Turkey and business intelligence in Maastricht, and now work on market and company research at PwC Netherlands. I like the moment when a pile of raw data becomes one clear picture that people can act on. Next on my list: more Python, more AI engineering, and becoming the person in the meeting who connects the numbers to the decision.',
+learning:'learning',
+welcome:"Welcome. This is Emir's CV as a database.",
+welcome2:'Type help to see what you can do, or click a query below.',
+rows:n=>`(${n} ${n===1?'row':'rows'})`,
+rowHint:'Click a row for the full record.',
+help:['Commands','  SELECT cols FROM table [WHERE col = \'x\' | LIKE \'%x%\'] [ORDER BY col [DESC]] [LIMIT n];','  \\dt              list tables','  \\d table         describe a table','  \\x               toggle expanded view','  \\lang nl         switch to Dutch','  clear            clear the screen'],
+noRel:t=>`ERROR:  relation "${t}" does not exist`,noCol:c=>`ERROR:  column "${c}" does not exist`,
+syntax:'ERROR:  syntax error. Try: SELECT * FROM projects;',tryDt:'HINT:  type \\dt to list tables.',
+denied:'ERROR:  permission denied. This CV is read only, but Emir is always open to a conversation.',
+xOn:'Expanded display is on.',xOff:'Expanded display is off.',langSet:'Language set to English.',
+tdesc:{about:'who I am',experience:'where I worked',projects:'what I built',thesis:'my master thesis',education:'degrees',skills:'tools and methods',languages:'what I speak',interests:'outside work',contact:'how to reach me'}},
+nl:{navConsole:'Console',navExp:'Ervaring',navProj:'Projecten',navThesis:'Scriptie',navContact:'Contact',
+tagline:'Business intelligence en data analist. Ik maak van rommelige data heldere rapporten en betere beslissingen.',
+now:'Nu <b>Work Experience Trainee bij PwC Nederland</b>, in het team Creating Insights.',
+ctaRun:'Voer een query uit',ctaQuick:'Snel overzicht',ctaCv:'Download cv',
+hint:'Klik op een query of typ er zelf een. WHERE, ORDER BY, LIMIT, \\dt en help werken allemaal.',
+readTitle:'Liever lezen?',readLead:'Dezelfde data als in de console, in een gewoon overzicht.',
+hAbout:'Over mij',hExp:'Ervaring',hProj:'Projecten',hThesis:'Scriptie',hEdu:'Opleiding',hSkills:'Vaardigheden',hLang:'Talen',hInt:'Naast het werk',hContact:'Contact',
+thesisNote:'Voorbeeld: de titel van de scriptie en de link naar de pdf moeten nog worden ingevuld.',
+contactNote:'Voorbeeld: e‑mail, LinkedIn en GitHub zijn nog plaatshouders.',
+foot:'Gebouwd als een cv dat je kunt bevragen.',tagShort:'Business intelligence en data analist',close:'Sluiten',
+aboutText:'Ik studeerde economie in Turkije en business intelligence in Maastricht, en werk nu aan markt en bedrijfsonderzoek bij PwC Nederland. Ik hou van het moment waarop een berg ruwe data één helder beeld wordt waar mensen iets mee kunnen. Volgende stappen: meer Python, meer AI engineering, en de persoon worden die in een overleg de cijfers aan de beslissing koppelt.',
+learning:'aan het leren',
+welcome:'Welkom. Dit is het cv van Emir als database.',
+welcome2:'Typ help om te zien wat je kunt doen, of klik hieronder op een query.',
+rows:n=>`(${n} ${n===1?'rij':'rijen'})`,
+rowHint:'Klik op een rij voor het volledige record.',
+help:['Commando\'s','  SELECT kolommen FROM tabel [WHERE kol = \'x\' | LIKE \'%x%\'] [ORDER BY kol [DESC]] [LIMIT n];','  \\dt              toon tabellen','  \\d tabel         beschrijf een tabel','  \\x               uitgebreide weergave aan of uit','  \\lang en         naar het Engels','  clear            scherm leegmaken'],
+noRel:t=>`FOUT:  relatie "${t}" bestaat niet`,noCol:c=>`FOUT:  kolom "${c}" bestaat niet`,
+syntax:'FOUT:  syntaxfout. Probeer: SELECT * FROM projects;',tryDt:'TIP:  typ \\dt voor de lijst met tabellen.',
+denied:'FOUT:  geen toegang. Dit cv is alleen lezen, maar Emir staat altijd open voor een gesprek.',
+xOn:'Uitgebreide weergave staat aan.',xOff:'Uitgebreide weergave staat uit.',langSet:'Taal ingesteld op Nederlands.',
+tdesc:{about:'wie ik ben',experience:'waar ik werkte',projects:'wat ik bouwde',thesis:'mijn masterscriptie',education:'diploma\'s',skills:'tools en methoden',languages:'welke talen ik spreek',interests:'naast het werk',contact:'hoe je me bereikt'}}
+};
+
+const DB={
+about:{cols:['field','value'],rows:[
+['name','Dursun Emir Keskin'],
+['role',{en:'Business intelligence and data analyst',nl:'Business intelligence en data analist'}],
+['now',{en:'Work Experience Trainee, PwC Netherlands',nl:'Work Experience Trainee, PwC Nederland'}],
+['based_in',{en:'Utrecht, Netherlands',nl:'Utrecht, Nederland'}],
+['core_stack','Power BI, DAX, SQL, R'],
+['growing_in',{en:'Python, AI engineering, storytelling with data',nl:'Python, AI engineering, verhalen vertellen met data'}],
+['route',{en:'Tokat → Istanbul → Ordu → Maastricht → Utrecht → Amsterdam',nl:'Tokat → Istanbul → Ordu → Maastricht → Utrecht → Amsterdam'}]]},
+experience:{cols:['period','role','org','summary'],rows:[
+[{en:'Oct 2026 to Jul 2027',nl:'okt 2026 tot jul 2027'},'Work Experience Trainee (Specialist)',{en:'PwC Netherlands · Creating Insights',nl:'PwC Nederland · Creating Insights'},{en:'Research and data work for the Markets business unit: Excel automation, country market research, and research on how startups and scale ups form and grow, turned into slides for senior colleagues.',nl:'Onderzoek en datawerk voor de business unit Markets: Excel automatisering, marktonderzoek per land, en onderzoek naar hoe startups en scale ups ontstaan en groeien, verwerkt in slides voor senior collega\'s.'}],
+[{en:'Jul 2026 to Sep 2026',nl:'jul 2026 tot sep 2026'},'Consulting College 2026',{en:'PepsiCo Duyvis case · Bluefield',nl:'PepsiCo Duyvis case · Bluefield'},{en:'Frontline workforce case for a snack factory in Zaandam. Interviewed recruiters, applicants and employees, structured the findings with the Minto Pyramid and SCQ, and reframed the problem from a labour shortage to an offer problem.',nl:'Case over frontlinepersoneel voor een snackfabriek in Zaandam. Interviews met recruiters, sollicitanten en medewerkers, bevindingen gestructureerd met de Minto piramide en SCQ, en het probleem herkaderd van een personeelstekort naar een aanbodprobleem.'}],
+[{en:'2026 to now',nl:'2026 tot nu'},'Volunteer Member','Stichting 4 All',{en:'Part of the small core team of an intercultural dialogue foundation. I run its social media and prepare content for its dialogue evenings.',nl:'Lid van het kleine kernteam van een stichting voor interculturele dialoog. Ik beheer de sociale media en maak content voor de dialoogavonden.'}],
+[{en:'Jan 2024 to May 2025',nl:'jan 2024 tot mei 2025'},'Student Ambassador',{en:'Maastricht University · School of Business and Economics',nl:'Maastricht University · School of Business and Economics'},{en:'Represented the school at Open Days and school fairs for prospective students.',nl:'Vertegenwoordigde de faculteit op open dagen en studiebeurzen voor aankomende studenten.'}],
+[{en:'Jan 2017 to Jul 2017',nl:'jan 2017 tot jul 2017'},'Banking Operations Analyst Intern',{en:'Türkiye İş Bankası · Ordu, Turkey',nl:'Türkiye İş Bankası · Ordu, Turkije'},{en:'Supported account management, transaction monitoring and compliance in a branch, and prepared operational reports that summarised transaction data for internal review.',nl:'Ondersteuning bij accountbeheer, transactiemonitoring en compliance in een filiaal, plus operationele rapportages met samenvattingen van transactiedata voor interne review.'}]]},
+projects:{cols:['name','period','tools','summary','my_part'],rows:[
+['HR Analytics Dashboard',{en:'Jan 2026 to Feb 2026',nl:'jan 2026 tot feb 2026'},'Power BI, DAX',{en:'Four page report (overview, demographics, performance, attrition) on a star schema with a separate measures table and a dynamic date table.',nl:'Rapport van vier pagina\'s (overzicht, demografie, prestaties, verloop) op een star schema met een aparte measures tabel en een dynamische datumtabel.'},{en:'Built it alone: the model, the DAX (USERELATIONSHIP for hire and review dates, rolling 12 month attrition) and the design. Sample dataset.',nl:'Alleen gebouwd: het model, de DAX (USERELATIONSHIP voor in dienst en beoordelingsdatum, voortschrijdend verloop over 12 maanden) en het ontwerp. Voorbeelddataset.'}],
+[{en:'Tenant satisfaction · Amvest',nl:'Huurderstevredenheid · Amvest'},{en:'Feb 2024 to Jun 2024',nl:'feb 2024 tot jun 2024'},'R, Tableau',{en:'Team project for a Dutch real estate company: which property managers score lowest, and does satisfaction differ by age? Satisfaction rises with age, and only the 75+ group is statistically significant.',nl:'Teamproject voor een Nederlands vastgoedbedrijf: welke beheerders scoren het laagst, en verschilt de tevredenheid per leeftijd? De tevredenheid stijgt met de leeftijd, en alleen de groep 75+ is statistisch significant.'},{en:'In a team of four I did the data cleaning, the correlation matrix and the Tableau visuals. The team also ran linear and lasso regression.',nl:'In een team van vier deed ik het opschonen van de data, de correlatiematrix en de Tableau visuals. Het team deed ook lineaire en lasso regressie.'}],
+[{en:'Thesis: accents and trust',nl:'Scriptie: accenten en vertrouwen'},'2025',{en:'Survey design, statistical analysis',nl:'Enquêteontwerp, statistische analyse'},{en:'How native and non native English accents shape the credibility and competence people see in corporate communication.',nl:'Hoe accenten van moedertaalsprekers en niet moedertaalsprekers van het Engels de ervaren geloofwaardigheid en competentie in bedrijfscommunicatie beïnvloeden.'},{en:'Designed my own survey, collected the responses and analysed them.',nl:'Een eigen enquête ontworpen, de antwoorden verzameld en geanalyseerd.'}],
+[{en:'This website',nl:'Deze website'},'2026','HTML, JavaScript',{en:'My CV as a tiny SQL database you can query in the browser.',nl:'Mijn cv als een kleine SQL database die je in de browser kunt bevragen.'},{en:'Concept and content.',nl:'Concept en inhoud.'}]]},
+thesis:{cols:['field','value'],rows:[
+['title','The Halo Effect of Accents: Impact of Accents on Trust in Corporate Communication'],
+['question',{en:'Do native and non native English accents change how credible and competent a professional sounds?',nl:'Veranderen accenten van moedertaalsprekers en niet moedertaalsprekers van het Engels hoe geloofwaardig en competent een professional overkomt?'}],
+['programme','MSc Business Intelligence and Smart Services'],
+['university','Maastricht University'],
+['year','2025'],
+['method',{en:'Self designed survey, statistical analysis',nl:'Eigen enquête, statistische analyse'}]]},
+education:{cols:['degree','school','period','gpa'],rows:[
+['MSc Business Intelligence and Smart Services','Maastricht University',{en:'Sep 2024 to Jun 2025',nl:'sep 2024 tot jun 2025'},'7.0'],
+['Pre master Business Intelligence and Smart Services','Maastricht University',{en:'Jan 2023 to Jul 2023',nl:'jan 2023 tot jul 2023'},'7.25'],
+[{en:'BSc Economics',nl:'BSc Economie'},{en:'Ordu University, Turkey',nl:'Ordu University, Turkije'},{en:'Sep 2013 to Jul 2017',nl:'sep 2013 tot jul 2017'},'7.1']]},
+skills:{cols:['skill','area','level'],rows:[
+['Power BI','bi','core'],['DAX','bi','core'],[{en:'Star schema modelling',nl:'Star schema modellering'},'bi','core'],['Tableau','bi','used'],['Excel','bi','daily'],
+['SQL','data','core'],['R','data','core'],['ETL, dbt','data','used'],['Airflow','data','used'],['Python','data','learning'],
+[{en:'Regression, Lasso',nl:'Regressie, Lasso'},'analytics','used'],['Machine learning','analytics','used'],['Generative and agentic AI','analytics','learning'],
+['BPMN, process modelling','business','used'],['ERD, normalisation','business','used'],['Minto Pyramid, SCQ','business','used'],[{en:'Market research',nl:'Marktonderzoek'},'business','daily'],['Agile, Scrum','business','used']]},
+languages:{cols:['language','level'],rows:[
+[{en:'Turkish',nl:'Turks'},{en:'native',nl:'moedertaal'}],[{en:'English',nl:'Engels'},{en:'professional, B2+',nl:'professioneel, B2+'}],[{en:'Dutch',nl:'Nederlands'},{en:'A2, working towards B2',nl:'A2, op weg naar B2'}]]},
+interests:{cols:['interest','note'],rows:[
+[{en:'Intercultural dialogue',nl:'Interculturele dialoog'},{en:'volunteering',nl:'vrijwilligerswerk'}],
+[{en:'Student mentoring',nl:'Studenten mentoren'},''],
+['Ney',{en:'performing on the traditional Turkish reed flute',nl:'spelen op de traditionele Turkse rietfluit'}],
+[{en:'Reading',nl:'Lezen'},''],
+[{en:'Museum visits',nl:'Museumbezoek'},'']]},
+contact:{cols:['channel','value'],rows:[
+['email','dkeskiner60@gmail.com'],['linkedin','linkedin.com/in/emir-d-keskin'],['github','github.com/edkeskin34'],['location','Utrecht, NL']]}
+};
+const LANGW={native:100,moedertaal:100,'professional, B2+':80,'professioneel, B2+':80};
+
+let lang='en',expanded=false,hist=[],hi=0;
+try{const s=localStorage.getItem('emir-lang');if(s==='nl'||s==='en')lang=s}catch(e){}
+const $=id=>document.getElementById(id);
+const out=$('out'),inp=$('q');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=v=>v&&typeof v==='object'?(v[lang]??v.en):(v??'');
+const u=()=>UI[lang];
+const reduce=document.documentElement.hasAttribute('data-reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const results=[];
+
+const say=(html,cls='')=>{const d=document.createElement('div');d.className='ln '+cls;d.innerHTML=html;out.appendChild(d);out.scrollTop=out.scrollHeight;return d};
+const obj=(t)=>DB[t].rows.map(r=>Object.fromEntries(DB[t].cols.map((c,i)=>[c,L(r[i])])));
+const trunc=s=>s.length>64?s.slice(0,62)+'…':s;
+
+function table(cols,rows){
+  const id=results.push({cols,rows})-1;
+  if(expanded){rows.forEach((r,i)=>record(cols,r,i));}
+  else{
+    const h=`<div class="res"><table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr tabindex="0" data-r="${id}" data-i="${i}">${cols.map(c=>`<td>${esc(trunc(String(r[c])))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    say(h);
+  }
+  say(esc(u().rows(rows.length))+(expanded||!rows.length?'':'  <span class="mut">'+esc(u().rowHint)+'</span>'),'mut');
+}
+function record(cols,r,i){
+  say(`<div class="mut">-[ RECORD ${i+1} ]</div><div class="rec">${cols.map(c=>`<span class="k">${esc(c)}</span><span>${esc(r[c])}</span>`).join('')}</div>`);
+}
+out.addEventListener('click',e=>{const tr=e.target.closest('tr[data-r]');if(!tr)return;const R=results[+tr.dataset.r];record(R.cols,R.rows[+tr.dataset.i],+tr.dataset.i)});
+out.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('tr[data-r]')){e.preventDefault();e.target.click()}});
+
+function likeRx(p){return new RegExp('^'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'.*').replace(/_/g,'.')+'$','i')}
+
+function run(raw){
+  const q=raw.trim();
+  say(`<span class="pr">emir=#</span> ${esc(q)}`);
+  if(!q)return;
+  hist.push(q);hi=hist.length;
+  const s=q.replace(/;\s*$/,'').trim();
+  let m;
+  if(/^(help|\\\?|\\h)$/i.test(s)){u().help.forEach((l,i)=>say(esc(l),i?'':'ok'));return}
+  if(/^(\\dt|show tables)$/i.test(s)){table(['table','rows','about'],Object.keys(DB).map(t=>({table:t,rows:DB[t].rows.length,about:u().tdesc[t]})));return}
+  if(m=s.match(/^\\d\s+(\w+)$/i)){const t=m[1].toLowerCase();if(!DB[t]){say(esc(u().noRel(t)),'er');return}table(['column','type'],DB[t].cols.map(c=>({column:c,type:'text'})));return}
+  if(/^\\x$/i.test(s)){expanded=!expanded;say(esc(expanded?u().xOn:u().xOff),'mut');return}
+  if(m=s.match(/^\\lang\s+(en|nl)$/i)){setLang(m[1].toLowerCase());return}
+  if(/^(clear|\\!\s*clear|cls)$/i.test(s)){out.innerHTML='';return}
+  if(/^(drop|delete|update|insert|truncate|alter|create|grant)\b/i.test(s)){say(esc(u().denied),'er');return}
+  m=s.match(/^select\s+(.+?)\s+from\s+(\w+)(?:\s+where\s+(\w+)\s*(=|!=|<>|ilike|like)\s*'([^']*)')?(?:\s+order\s+by\s+(\w+)(?:\s+(asc|desc))?)?(?:\s+limit\s+(\d+))?$/i);
+  if(!m){say(esc(u().syntax),'er');return}
+  const [,cs,tn,wc,op,wv,oc,od,lim]=m;const t=tn.toLowerCase();
+  if(!DB[t]){say(esc(u().noRel(t)),'er');say(esc(u().tryDt),'mut');return}
+  const all=DB[t].cols;
+  const cols=cs.trim()==='*'?all:cs.split(',').map(c=>c.trim().toLowerCase());
+  for(const c of [...cols,wc,oc].filter(Boolean).map(c=>c.toLowerCase()))if(!all.includes(c)){say(esc(u().noCol(c)),'er');return}
+  let rows=obj(t);
+  if(wc){const c=wc.toLowerCase(),o=op.toLowerCase();
+    rows=rows.filter(r=>{const v=String(r[c]);if(o==='='||o==='')return v.toLowerCase()===wv.toLowerCase();if(o==='!='||o==='<>')return v.toLowerCase()!==wv.toLowerCase();return likeRx(wv).test(v)})}
+  if(oc){const c=oc.toLowerCase(),d=(od||'').toLowerCase()==='desc'?-1:1;rows.sort((a,b)=>String(a[c]).localeCompare(String(b[c]),lang,{numeric:true})*d)}
+  if(lim)rows=rows.slice(0,+lim);
+  table(cols,rows);
+  say(`<span class="mut">Time: ${(0.3+Math.random()*1.4).toFixed(1)} ms</span>`);
+}
+
+function typeRun(q){
+  inp.focus({preventScroll:true});
+  if(reduce){inp.value='';run(q);return}
+  let i=0;inp.value='';
+  const iv=setInterval(()=>{inp.value=q.slice(0,++i);if(i>=q.length){clearInterval(iv);setTimeout(()=>{inp.value='';run(q)},140)}},16);
+}
+
+const CHIPS=["SELECT * FROM about;","SELECT * FROM experience;","SELECT name, tools FROM projects;","SELECT * FROM thesis;","SELECT skill FROM skills WHERE level = 'core';","SELECT * FROM languages;","SELECT * FROM education;","SELECT * FROM interests;","SELECT * FROM contact;","\\dt","help"];
+$('chips').innerHTML=CHIPS.map(c=>`<button data-q="${esc(c)}">${esc(c)}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)typeRun(b.dataset.q)});
+
+inp.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();const v=inp.value;inp.value='';run(v)}
+  else if(e.key==='ArrowUp'){if(hi>0){hi--;inp.value=hist[hi]}e.preventDefault()}
+  else if(e.key==='ArrowDown'){if(hi<hist.length-1){hi++;inp.value=hist[hi]}else{hi=hist.length;inp.value=''}e.preventDefault()}
+  else if(e.key==='Tab'){const m=inp.value.match(/(from|\\d)\s+(\w*)$/i);if(m){const hit=Object.keys(DB).filter(t=>t.startsWith(m[2].toLowerCase()));if(hit.length===1){e.preventDefault();inp.value=inp.value.slice(0,inp.value.length-m[2].length)+hit[0]}}}
+});
+document.querySelector('.term').addEventListener('click',e=>{if(!e.target.closest('button,tr,a')&&!getSelection().toString())inp.focus({preventScroll:true})});
+$('go').addEventListener('click',()=>{$('console').scrollIntoView({block:'center'});typeRun('SELECT name, tools FROM projects;')});
+
+function render(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-k]').forEach(el=>{const v=u()[el.dataset.k];if(typeof v==='string'){if(el.dataset.k==='now')el.innerHTML=v;else el.textContent=v}});
+  $('lang-en').setAttribute('aria-pressed',lang==='en');$('lang-nl').setAttribute('aria-pressed',lang==='nl');
+  $('v-about').innerHTML=`<p>${esc(u().aboutText)}</p>`;
+  $('v-exp').innerHTML=obj('experience').map(r=>`<div><small>${esc(r.period)}</small><span><b>${esc(r.role)}</b><em>${esc(r.org)}</em><p>${esc(r.summary)}</p></span></div>`).join('');
+  $('v-proj').innerHTML=obj('projects').map(r=>`<div class="card"><h4>${esc(r.name)}</h4><p class="tools">${esc(r.period)} · ${esc(r.tools)}</p><p>${esc(r.summary)}</p><p class="part">${esc(r.my_part)}</p></div>`).join('');
+  $('v-thesis').innerHTML=obj('thesis').map(r=>`<dt>${esc(r.field)}</dt><dd>${esc(r.value)}</dd>`).join('');
+  $('v-edu').innerHTML=obj('education').map(r=>`<div><small>${esc(r.period)}</small><span><b>${esc(r.degree)}</b><em>${esc(r.school)} · GPA ${esc(r.gpa)}</em></span></div>`).join('');
+  const sk=obj('skills'),areas=[...new Set(sk.map(r=>r.area))];
+  $('v-skills').innerHTML=areas.map(a=>`<div><strong>${esc(a)}</strong>${sk.filter(r=>r.area===a).map(r=>`<span class="pill${r.level==='learning'?' l':''}">${esc(r.skill)}${r.level==='learning'?' · '+esc(u().learning):''}</span>`).join('')}</div>`).join('');
+  $('v-lang').innerHTML=obj('languages').map(r=>{const w=LANGW[r.level]??35;return `<div class="row"><span>${esc(r.language)}</span><div class="t"><div class="f" style="width:${w}%"></div></div><small>${esc(r.level)}</small></div>`}).join('');
+  $('v-int').innerHTML=obj('interests').map(r=>`<span class="pill">${esc(r.interest)}${r.note?' · '+esc(r.note):''}</span>`).join('');
+  const ab=Object.fromEntries(obj('about').map(r=>[r.field,r.value]));
+  $('v-quick').innerHTML=[['now',ab.now],['based_in',ab.based_in],['core_stack',ab.core_stack],['email','dkeskiner60@gmail.com']].map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+}
+function setLang(l){lang=l;try{localStorage.setItem('emir-lang',l)}catch(e){}render();say(esc(u().langSet),'mut')}
+$('lang-en').addEventListener('click',()=>setLang('en'));
+$('lang-nl').addEventListener('click',()=>setLang('nl'));
+const dlg=$('dlg');
+$('qv').addEventListener('click',()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}});
+$('dlg-x').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+render();
+say(esc(u().welcome),'ok');
+say(esc(u().welcome2),'mut');
+run('SELECT * FROM about;');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
